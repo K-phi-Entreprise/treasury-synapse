@@ -45,9 +45,10 @@ function hostList(v, scans) {
     const st = state(h, scans);
     const when = st.s ? ', checked ' + day(st.s.at) : '';
     return '<li><b>' + esc(h.role === 'api' ? 'API' : 'Login') + '</b> <code>' + esc(h.host) + '</code>: ' + esc(WORD[st.k]) + esc(when) +
+      (h.note ? ' <small>(' + esc(h.note) + ')</small>' : '') +
       (h.src ? ' <a href="' + esc(h.src) + '" rel="noopener" target="_blank">where we found the host</a>' : '') + '</li>';
   });
-  if (!items.length) items.push('<li>No public login or API host found on the vendor\'s pages.</li>');
+  if (!items.length) items.push('<li>No shared login or API host named on the vendor\'s public pages (customers usually get their own address).</li>');
   return '<section class="src" id="hosts-' + slug(v.system) + '"><h3>' + esc(v.system) + (v.self ? ' <small>runs this site</small>' : '') + '</h3><ul>' + items.join('') + '</ul></section>';
 }
 
@@ -138,6 +139,7 @@ ${segs}
 ${self.length ? '<div class="self">' + table(self, 'The company that runs this site', scans) + '<p>K-φ runs this page, so it is shown apart. Its hosts are checked the same way, every week.</p></div>' : ''}
 <div class="box"><b>What this checks, and what it does not</b><ul>
 <li>It checks one thing: whether the connection between a browser and the vendor's public host can use a post-quantum key exchange. ${esc(d.method)}</li>
+<li>${esc(d.rule)}</li>
 <li>It does not check anything behind that host: internal systems, bank channels (EBICS, SWIFT, host-to-host file transfers), or how customer data is stored.</li>
 <li>Many hosts sit behind a content delivery network. A yes then means the public leg is protected, not the vendor's whole chain.</li>
 <li>The certificate column shows the key type of the host's certificate. Almost every certificate is still RSA or elliptic curve, because post-quantum certificates are not yet issued by public authorities. A classical certificate does not undo a post-quantum key exchange; it matters for impersonation once a quantum computer exists, not for recorded traffic.</li>

@@ -6,13 +6,331 @@
  },
  "vendors": [
   {
+   "system": "Workday Adaptive Planning",
+   "segment": "EPM",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "login.adaptiveinsights.com",
+     "src": "https://www.workday.com/en-us/products/adaptive-planning/overview.html"
+    }
+   ]
+  },
+  {
+   "system": "Pigment",
+   "segment": "EPM",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "pigment.app",
+     "src": "https://www.pigment.com/"
+    }
+   ]
+  },
+  {
+   "system": "Planful",
+   "segment": "EPM",
+   "hosts": []
+  },
+  {
+   "system": "Jedox",
+   "segment": "EPM",
+   "hosts": []
+  },
+  {
+   "system": "Vena",
+   "segment": "EPM",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "vena.io",
+     "src": "https://www.venasolutions.com/"
+    }
+   ]
+  },
+  {
+   "system": "OneStream",
+   "segment": "EPM",
+   "hosts": []
+  },
+  {
+   "system": "Prophix",
+   "segment": "EPM",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "portal.prophix.cloud",
+     "src": "https://www.prophix.com/"
+    }
+   ]
+  },
+  {
+   "system": "CCH Tagetik",
+   "segment": "EPM",
+   "hosts": []
+  },
+  {
+   "system": "Board",
+   "segment": "EPM",
+   "hosts": []
+  },
+  {
+   "system": "Anaplan",
+   "segment": "EPM",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "us1a.app.anaplan.com",
+     "src": "https://www.anaplan.com/",
+     "note": "US region"
+    }
+   ]
+  },
+  {
+   "system": "Cube",
+   "segment": "EPM",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "portal.cubesoftware.com",
+     "src": "https://www.cubesoftware.com/"
+    }
+   ]
+  },
+  {
+   "system": "Abacum",
+   "segment": "EPM",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "app.abacum.io",
+     "src": "https://www.abacum.ai/"
+    }
+   ]
+  },
+  {
+   "system": "Oracle EPM",
+   "segment": "EPM",
+   "hosts": []
+  },
+  {
+   "system": "Kyriba",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "api",
+     "host": "api.demo.kyriba.com",
+     "src": "https://developer.kyriba.com/llms.txt",
+     "note": "Demo environment; production hosts are given to each customer"
+    }
+   ]
+  },
+  {
+   "system": "GTreasury",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "login-us.gtreasury.net",
+     "src": "https://treasury.ripple.com/"
+    }
+   ]
+  },
+  {
+   "system": "Bottomline",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "secure.paymode.com",
+     "src": "https://www.bottomline.com/"
+    }
+   ]
+  },
+  {
+   "system": "HighRadius",
+   "segment": "TMS",
+   "hosts": []
+  },
+  {
+   "system": "Nomentia",
+   "segment": "TMS",
+   "hosts": []
+  },
+  {
+   "system": "Serrala",
+   "segment": "TMS",
+   "hosts": []
+  },
+  {
+   "system": "TIS",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "login.eu.tispayments.com",
+     "src": "https://tispayments.com/clients/platform-login/"
+    },
+    {
+     "role": "login",
+     "host": "login.us.tispayments.com",
+     "src": "https://tispayments.com/clients/platform-login/"
+    }
+   ]
+  },
+  {
+   "system": "Agicap",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "app.agicap.com",
+     "src": "https://www.agicap.com/"
+    },
+    {
+     "role": "api",
+     "host": "api.agicap.com",
+     "src": "https://help.agicap.com/en/articles/10038566-how-to-automate-data-exchange-with-agicap-s-public-api"
+    }
+   ]
+  },
+  {
+   "system": "Atlar",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "app.atlar.com",
+     "src": "https://www.atlar.com/"
+    },
+    {
+     "role": "api",
+     "host": "api.atlar.com",
+     "src": "https://docs.atlar.com/v1/docs/api"
+    }
+   ]
+  },
+  {
+   "system": "Embat",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "app.embat.io",
+     "src": "https://www.embat.io/"
+    }
+   ]
+  },
+  {
+   "system": "Trovata",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "app.trovata.io",
+     "src": "https://trovata.io/"
+    }
+   ]
+  },
+  {
+   "system": "Modern Treasury",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "api",
+     "host": "app.moderntreasury.com",
+     "src": "https://www.moderntreasury.com/integrations/web-bank",
+     "note": "Same host serves the web application"
+    }
+   ]
+  },
+  {
+   "system": "Tesorio",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "dashboard.tesorio.com",
+     "src": "https://www.tesorio.com/"
+    }
+   ]
+  },
+  {
+   "system": "Nilus",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "app.nilus.com",
+     "src": "https://www.nilus.com/"
+    }
+   ]
+  },
+  {
+   "system": "FIS",
+   "segment": "TMS",
+   "hosts": []
+  },
+  {
+   "system": "SAP Treasury",
+   "segment": "TMS",
+   "hosts": []
+  },
+  {
+   "system": "Coupa Treasury",
+   "segment": "TMS",
+   "hosts": []
+  },
+  {
+   "system": "ION Treasury",
+   "segment": "TMS",
+   "hosts": []
+  },
+  {
+   "system": "AccessPay",
+   "segment": "TMS",
+   "hosts": []
+  },
+  {
+   "system": "Kantox",
+   "segment": "TMS",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "kantox.com",
+     "src": "https://www.kantox.com/",
+     "note": "Sign-in starts on the main site"
+    }
+   ]
+  },
+  {
+   "system": "Cashbook",
+   "segment": "TMS",
+   "hosts": []
+  },
+  {
+   "system": "ZenTreasury",
+   "segment": "TMS",
+   "hosts": []
+  },
+  {
    "system": "K-φ",
    "segment": "Both",
    "self": true,
    "hosts": [
-    { "role": "login", "host": "us.k-phi.com", "src": "https://k-phi.com" },
-    { "role": "api", "host": "mcp.k-phi.com", "src": "https://k-phi.com" }
+    {
+     "role": "login",
+     "host": "us.k-phi.com",
+     "src": "https://k-phi.com"
+    },
+    {
+     "role": "api",
+     "host": "mcp.k-phi.com",
+     "src": "https://k-phi.com"
+    }
    ]
   }
- ]
+ ],
+ "checked": "2026-12-03",
+ "rule": "A host is listed only when the vendor's own public pages name it. Vendors that give each customer its own address (and publish no shared one) show blank: that is a fact about the vendor, not a gap in the check."
 }
