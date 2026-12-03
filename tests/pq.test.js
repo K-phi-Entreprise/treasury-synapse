@@ -126,3 +126,14 @@ test('cells say "not public", "pending" and "no answer" in words, a tag when the
   assert.ok(!list.some(v => v.system === 'NatWest'), 'no bank tested on its marketing site');
   assert.ok(!list.find(v => v.system === 'Kantox').hosts.length);
 });
+
+test('/ai and /pq share the map theme key, start dark, and carry the switch', () => {
+  const { aiPage } = require('../scripts/ai');
+  for (const html of [pqPage('https://synapse.example', {}), aiPage('https://synapse.example')]) {
+    assert.ok(html.includes('localStorage.getItem("synapse.theme")'), 'same key as the map');
+    assert.ok(html.includes('id="theme-btn"'));
+    assert.ok(html.includes(':root[data-theme="light"]{'), 'light palette keyed on the switch');
+    assert.ok(!/prefers-color-scheme: light/.test(html), 'the system setting no longer overrides the choice');
+    assert.ok(html.includes('startViewTransition') && html.includes('prefers-reduced-motion'));
+  }
+});
