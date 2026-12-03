@@ -137,3 +137,13 @@ test('/ai and /pq share the map theme key, start dark, and carry the switch', ()
     assert.ok(html.includes('startViewTransition') && html.includes('prefers-reduced-motion'));
   }
 });
+
+test('classical reads as an empty circle next to the filled one, never as a dash or in red', () => {
+  const list = load().vendors;
+  const v = list.find(x => x.segment === 'TMS' && x.hosts.length);
+  const html = pqPage('https://synapse.example', { [v.hosts[0].host]: { pq: false, at: new Date(), first_at: new Date() } });
+  const i = html.indexOf('<tr id="' + require('../scripts/ai').slug(v.system) + '"');
+  assert.ok(html.slice(i, html.indexOf('</tr>', i)).includes('>○<'));
+  assert.ok(html.includes('○</span> Classical only'));
+  assert.ok(!/#(e5|f0|ff)[0-4][0-4][0-4][0-4]\b|\bred\b/i.test(html.replace(/<style[\s\S]*?<\/style>/, '').replace(/recorded/g, '')), 'no red on the page');
+});
