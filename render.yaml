@@ -100,6 +100,25 @@ services:
       - key: COMPANIES_HOUSE_KEY
         sync: false
 
+  # Post-quantum check: one TLS handshake per listed vendor host, Mondays 5:23 UTC. Node 26 for OpenSSL 3.5 (ML-KEM);
+  # on an older runtime the script refuses to run rather than mark every host classical.
+  - type: cron
+    name: synapse-pq
+    runtime: node
+    region: frankfurt
+    plan: starter
+    branch: main
+    schedule: "23 5 * * 1"
+    buildCommand: npm ci --omit=dev
+    startCommand: node scripts/pq.js
+    envVars:
+      - key: NODE_VERSION
+        value: "26"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: synapse-db
+          property: connectionString
+
 databases:
   - name: synapse-db
     region: frankfurt

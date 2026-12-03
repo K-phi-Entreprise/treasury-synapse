@@ -1,0 +1,18 @@
+{
+ "method": "A TLS 1.3 handshake offering only hybrid post-quantum key exchange groups (X25519MLKEM768 first). If the host completes it, it answers yes. If not, an ordinary handshake tells a classical host from an unreachable one. No login, no request, nothing read behind the handshake.",
+ "roles": {
+  "login": "Where users sign in to the application",
+  "api": "The API host named in the vendor's developer documentation"
+ },
+ "vendors": [
+  {
+   "system": "K-φ",
+   "segment": "Both",
+   "self": true,
+   "hosts": [
+    { "role": "login", "host": "us.k-phi.com", "src": "https://k-phi.com" },
+    { "role": "api", "host": "mcp.k-phi.com", "src": "https://k-phi.com" }
+   ]
+  }
+ ]
+}

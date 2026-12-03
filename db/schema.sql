@@ -422,3 +422,18 @@ create table if not exists signal_tests (
   data jsonb not null,
   at timestamptz not null default now()
 );
+
+-- Post-quantum check (scripts/pq.js): one row per host per weekly run. pq is null when the host could not be reached.
+create table if not exists pq_scans (
+  id serial primary key,
+  host text not null,
+  vendor text not null default '',
+  role text not null default '',
+  pq boolean,
+  tls text not null default '',
+  grp text not null default '',
+  cert_key text not null default '',
+  error text not null default '',
+  at timestamptz not null default now()
+);
+create index if not exists pq_scans_host_at on pq_scans (host, at desc);
