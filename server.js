@@ -7,6 +7,8 @@ const { recentEdge, recent } = require('./scripts/recency');
 const { topicsOf } = require('./scripts/topics');
 const { buildTrends } = require('./scripts/trends');
 const ai = require('./scripts/ai');
+const pq = require('./scripts/pq');
+const { pqPage } = require('./scripts/pq-page');
 const crypto = require('crypto');
 const express = require('express');
 const compression = require('compression');
@@ -498,6 +500,12 @@ app.get('/p/:id.png', async (req, res, next) => {
 app.get('/api/topic-rules', (req, res) => { res.set('Cache-Control', 'public, max-age=3600'); res.json({ note: 'A stage title is tagged with a topic when its subject (after the series name, without brackets) matches one of these patterns. Award and press-release pages are not counted.', rules: require('./scripts/topics').RULES_TEXT }); });
 app.get('/ai', (req, res) => { res.set('Cache-Control', 'public, max-age=300'); res.type('html').send(ai.aiPage(SITE)); });
 app.get('/api/ai', (req, res) => { res.set('Cache-Control', 'public, max-age=300'); res.json(ai.load()); });
+app.get('/pq', async (req, res, next) => {
+  try {
+    const scans = pool ? await pq.latest(pool) : {};
+    res.set('Cache-Control', 'public, max-age=300').type('html').send(pqPage(SITE, scans));
+  } catch (e) { next(e); }
+});
 app.get('/p/:id', async (req, res, next) => {
   try {
     const s = await share.personShare(pool, req.params.id);
