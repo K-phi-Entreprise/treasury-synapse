@@ -143,7 +143,8 @@ test('classical reads as an empty circle next to the filled one, never as a dash
   const v = list.find(x => x.segment === 'TMS' && x.hosts.length);
   const html = pqPage('https://synapse.example', { [v.hosts[0].host]: { pq: false, at: new Date(), first_at: new Date() } });
   const i = html.indexOf('<tr id="' + require('../scripts/ai').slug(v.system) + '"');
-  assert.ok(html.slice(i, html.indexOf('</tr>', i)).includes('>○<'));
-  assert.ok(html.includes('○</span> Classical only'));
+  assert.ok(html.slice(i, html.indexOf('</tr>', i)).includes('class="dot no"'));
+  assert.ok(html.includes('<span class="dot no" aria-hidden="true"></span>Classical only'));
+  assert.ok(/\.dot\{[^}]*width:10px;height:10px/.test(html), 'filled and empty marks are the same size');
   assert.ok(!/#(e5|f0|ff)[0-4][0-4][0-4][0-4]\b|\bred\b/i.test(html.replace(/<style[\s\S]*?<\/style>/, '').replace(/recorded/g, '')), 'no red on the page');
 });
