@@ -371,6 +371,12 @@
      "host": "www.hsbcnet.com",
      "src": "https://www.hsbcnet.com/client-transition/-/media/hsbcnet/support/qg/gl_662.pdf",
      "note": "HSBCnet"
+    },
+    {
+     "role": "api",
+     "host": "api.ob.business.hsbc.co.uk",
+     "src": "https://openbanking.atlassian.net/wiki/spaces/AD/pages/1059489023/Implementation+Guide+HSBC+Business",
+     "note": "UK Open Banking API, HSBC Business, production"
     }
    ]
   },
@@ -419,6 +425,42 @@
      "host": "carme.api.barclays",
      "src": "https://openbanking.atlassian.net/wiki/spaces/AD/pages/110133829/Implementation+Guide+Barclays",
      "note": "UK Open Banking API, production"
+    }
+   ]
+  },
+  {
+   "system": "Santander UK",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "api",
+     "host": "openbanking.santander.co.uk",
+     "src": "https://openbanking.atlassian.net/wiki/x/PoKQBg",
+     "note": "UK Open Banking API, production"
+    }
+   ]
+  },
+  {
+   "system": "Rabobank",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "api",
+     "host": "api.rabobank.nl",
+     "src": "https://docs.developer.rabobank.com/payments/docs/go-to-production",
+     "note": "Production API"
+    }
+   ]
+  },
+  {
+   "system": "Commerzbank",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "api",
+     "host": "xs2a.api.commerzbank.com",
+     "src": "https://psd2.developer.commerzbank.com/sites/default/files/Voluntary%20Partner%20Campaign_SEPA%20Instant%20Payments_OnePager.pdf",
+     "note": "PSD2 (XS2A) API, production"
     }
    ]
   },
