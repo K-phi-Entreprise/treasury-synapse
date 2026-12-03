@@ -105,3 +105,24 @@ test('banks get their own section and their own count, never mixed into the vend
   assert.ok(html.includes('Corporate banking portals and bank APIs'));
   assert.ok(html.indexOf('id="hosts-' ) > 0 && html.includes('id="hosts-' + require('../scripts/ai').slug(bank.system) + '"'));
 });
+
+test('cells say "not public", "pending" and "no answer" in words, a tag when the host is special, and a date only after a switch', () => {
+  const { pqPage: page } = require('../scripts/pq-page');
+  const list = load().vendors;
+  const kyriba = list.find(v => v.system === 'Kyriba');
+  const agicap = list.find(v => v.system === 'Agicap');
+  const d1 = new Date('2026-12-03T10:00:00Z'), d2 = new Date('2026-12-10T10:00:00Z');
+  const scans = {
+    [kyriba.hosts[0].host]: { pq: false, at: d1, first_at: d1 },
+    'app.agicap.com': { pq: true, at: d1, first_at: d1, pq_since: d1 },
+    'api.agicap.com': { pq: true, at: d2, first_at: d1, pq_since: d2 },
+  };
+  const html = page('https://synapse.example', scans);
+  const row = name => { const i = html.indexOf('<tr id="' + require('../scripts/ai').slug(name) + '"'); return html.slice(i, html.indexOf('</tr>', i)); };
+  assert.ok(row('Kyriba').includes('<small>demo</small>'));
+  assert.ok(row('AccessPay').includes('<small>not public</small>'));
+  assert.ok(row(agicap.system).includes('since 10 Dec 2026'), 'a host that switched after the first check shows its date');
+  assert.strictEqual((row(agicap.system).match(/since /g) || []).length, 1, 'a host post-quantum from the first check shows no date');
+  assert.ok(!list.some(v => v.system === 'NatWest'), 'no bank tested on its marketing site');
+  assert.ok(!list.find(v => v.system === 'Kantox').hosts.length);
+});
