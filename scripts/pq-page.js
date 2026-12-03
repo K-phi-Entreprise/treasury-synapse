@@ -2,6 +2,7 @@
 /* The /pq page: which treasury and FP&A vendors' public hosts agree to a post-quantum key exchange, measured weekly. */
 const { load } = require('./pq');
 const { slug } = require('./ai');
+const theme = require('./theme');
 
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
@@ -85,6 +86,7 @@ function pqPage(site, scans) {
     .filter(([s]) => by(s).length)
     .map(([s, h, c]) => '<h2>' + esc(h) + '</h2>\n' + table(by(s), c, scans)).join('\n');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070f">${theme.HEAD}
 <title>Post-quantum check · Treasury &amp; FP&amp;A Synapses</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(url)}">
@@ -96,7 +98,7 @@ function pqPage(site, scans) {
 <style>
 :root{--bg:#07070f;--sheet:#13131f;--line:#23233a;--fg:#e8ecf5;--dim:#9a9ab8;--faint:#6a6a8e;--accent:#E6FF00;--yes:#36d6a0;--down:#ffb000;--link:#8fb3ff;color-scheme:dark;
   --font:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme: light){:root{--bg:#f6f6fa;--sheet:#ffffff;--line:#dcdce8;--fg:#14142a;--dim:#4a4a68;--faint:#73738f;--accent:#5b4bd6;--yes:#0f8a5f;--down:#a36400;--link:#2f5fd0;color-scheme:light}}
+:root[data-theme="light"]{--bg:#f6f6fa;--sheet:#ffffff;--line:#dcdce8;--fg:#14142a;--dim:#4a4a68;--faint:#73738f;--accent:#5b4bd6;--yes:#0f8a5f;--down:#a36400;--link:#2f5fd0;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--font)}
 main{max-width:880px;margin:0 auto;padding-block:32px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -135,8 +137,8 @@ tbody th a:hover{text-decoration:underline}
 .src b{color:var(--fg);font-weight:600}
 code{font:400 12.5px/1 var(--mono)}
 @media (max-width:520px){th,td{padding:8px 4px}tbody th{font-size:13px}thead th{font-size:10px;letter-spacing:.02em}}
-footer{margin-top:40px;color:var(--faint);font-size:12.5px}
-</style></head><body><main>
+footer{margin-top:40px;color:var(--faint);font-size:12.5px}${theme.CSS}
+</style></head><body>${theme.BUTTON}<main>
 <a class="back" href="/">← Treasury &amp; FP&amp;A Synapses</a>
 <h1>Post-quantum check</h1>
 <p class="lede">Encrypted traffic recorded today can be decrypted later, once a large enough quantum computer exists. A post-quantum key exchange closes that door for the connection itself. This page checks, every week, whether the public login and API hosts of treasury and FP&amp;A vendors, and of the banks treasurers connect to, agree to one. Measured, not declared. Alphabetical, not ranked.</p>
@@ -155,7 +157,7 @@ ${self.length ? '<div class="self">' + table(self, 'The company that runs this s
 <h2>Hosts checked</h2>
 ${by('TMS').concat(by('EPM'), by('Bank'), self).map(v => hostList(v, scans)).join('\n')}
 <footer>Part of <a href="/">Treasury &amp; FP&amp;A Synapses</a>. Public hosts only. See also <a href="/ai">AI on the public record</a>.</footer>
-</main></body></html>`;
+</main>${theme.script('#07070f', '#f6f6fa')}</body></html>`;
 }
 
 module.exports = { pqPage, tally, state };

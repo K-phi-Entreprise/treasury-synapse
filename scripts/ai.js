@@ -3,6 +3,7 @@
    Data lives in data/ai-capabilities.json, written by hand from public sources only. */
 const fs = require('fs');
 const path = require('path');
+const theme = require('./theme');
 
 const FILE = path.join(__dirname, '..', 'data', 'ai-capabilities.json');
 const RUNGS = [['answer', 'Answers'], ['act', 'Acts'], ['mcp', 'MCP'], ['build', 'Builds']];
@@ -71,6 +72,7 @@ function aiPage(site) {
   const desc = 'What TMS and EPM vendors\' own public pages say their AI can do: answer, act, MCP, build. Checked ' + asof + '.';
   const url = site + '/ai';
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07070f">${theme.HEAD}
 <title>AI on the Public Record · Treasury &amp; FP&amp;A Synapses</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(url)}">
@@ -82,7 +84,6 @@ function aiPage(site) {
 <style>
 :root{--bg:#07070f;--sheet:#13131f;--line:#23233a;--fg:#e8ecf5;--dim:#9a9ab8;--faint:#6a6a8e;--accent:#E6FF00;--live:#36d6a0;--lim:#8fb3ff;--ann:#ffb000;--link:#8fb3ff;color-scheme:dark;
   --font:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--mono:'JetBrains Mono',ui-monospace,Menlo,monospace}
-@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f6f6fa;--sheet:#ffffff;--line:#dcdce8;--fg:#14142a;--dim:#4a4a68;--faint:#73738f;--accent:#5b4bd6;--live:#0f8a5f;--lim:#2f5fd0;--ann:#a36400;--link:#2f5fd0;color-scheme:light}}
 :root[data-theme="light"]{--bg:#f6f6fa;--sheet:#ffffff;--line:#dcdce8;--fg:#14142a;--dim:#4a4a68;--faint:#73738f;--accent:#5b4bd6;--live:#0f8a5f;--lim:#2f5fd0;--ann:#a36400;--link:#2f5fd0;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:400 15px/1.55 var(--font)}
@@ -122,8 +123,8 @@ tbody th a:hover{text-decoration:underline}
 .src b{color:var(--fg);font-weight:600}
 .rules{color:var(--dim);font-size:13.5px;max-width:68ch}
 @media (max-width:520px){th,td{padding:8px 4px}tbody th{font-size:13px}.al{display:block}thead th{font-size:10px;letter-spacing:.02em}}
-footer{margin-top:40px;color:var(--faint);font-size:12.5px}
-</style></head><body><main>
+footer{margin-top:40px;color:var(--faint);font-size:12.5px}${theme.CSS}
+</style></head><body>${theme.BUTTON}<main>
 <a class="back" href="/">← Treasury &amp; FP&amp;A Synapses</a>
 <h1>AI on the public record</h1>
 <p class="lede">What each TMS and EPM vendor's own public pages, release notes and press releases say its AI can do today. Four rungs, the same rules for everyone, every cell sourced. Alphabetical, not ranked.</p>
@@ -144,7 +145,7 @@ ${table(by('EPM'), 'EPM and planning platforms')}
 <p class="rules">Only the vendor's own pages, official directories (the Claude connector directory, the official MCP registry) and press coverage of announcements count. Third-party connectors built by someone else do not count as the vendor's MCP. A status can be out of date; it changes when a public source shows otherwise.</p>
 ${by('TMS').concat(by('EPM'), self).map(sources).join('\n')}
 <footer>Part of <a href="/">Treasury &amp; FP&amp;A Synapses</a>. Public record only.</footer>
-</main></body></html>`;
+</main>${theme.script('#07070f', '#f6f6fa')}</body></html>`;
 }
 
 module.exports = { aiMap, aiPage, slug, load };
