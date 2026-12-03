@@ -82,7 +82,8 @@
      "role": "login",
      "host": "us1a.app.anaplan.com",
      "src": "https://www.anaplan.com/",
-     "note": "US region"
+     "note": "US region",
+     "tag": "US"
     }
    ]
   },
@@ -121,7 +122,8 @@
      "role": "api",
      "host": "api.demo.kyriba.com",
      "src": "https://developer.kyriba.com/llms.txt",
-     "note": "Demo environment; production hosts are given to each customer"
+     "note": "Demo environment; production hosts are given to each customer",
+     "tag": "demo"
     }
    ]
   },
@@ -294,14 +296,7 @@
   {
    "system": "Kantox",
    "segment": "TMS",
-   "hosts": [
-    {
-     "role": "login",
-     "host": "kantox.com",
-     "src": "https://www.kantox.com/",
-     "note": "Sign-in starts on the main site"
-    }
-   ]
+   "hosts": []
   },
   {
    "system": "Cashbook",
@@ -388,18 +383,6 @@
      "host": "apigateway.jpmorgan.com",
      "src": "https://developer.payments.jpmorgan.com/api/treasury/global-payments/overview",
      "note": "Global Payments API, production"
-    }
-   ]
-  },
-  {
-   "system": "NatWest",
-   "segment": "Bank",
-   "hosts": [
-    {
-     "role": "login",
-     "host": "www.natwest.com",
-     "src": "https://www.natwest.com/business/ways-to-bank/bankline/bankline-security.html",
-     "note": "Bankline sign-in starts at natwest.com/bankline"
     }
    ]
   },

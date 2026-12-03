@@ -14,18 +14,25 @@ const certWord = k => (!k ? '' : /^ml-dsa|^slh-dsa/i.test(k) ? 'Post-quantum' : 
 function state(host, scans) {
   if (!host) return { k: 'na' };
   const s = scans[host.host];
-  if (!s) return { k: 'wait', host: host.host };
-  return { k: s.pq === true ? 'yes' : s.pq === false ? 'no' : 'down', host: host.host, s };
+  if (!s) return { k: 'wait', host: host.host, tag: host.tag };
+  return { k: s.pq === true ? 'yes' : s.pq === false ? 'no' : 'down', host: host.host, tag: host.tag, s };
 }
 const MARK = { yes: '●', no: '–', down: '?', wait: '·', na: '' };
 const WORD = { yes: 'Post-quantum key exchange', no: 'Classical key exchange only', down: 'Could not be reached', wait: 'Not checked yet', na: 'No public host found' };
+/* what the cell says under its mark: the dates only when a host switched after the first check, and plain words for the empty states */
+const SMALL = { down: 'no answer', wait: 'pending', na: 'not public' };
+const dayOf = d => (d ? new Date(d).toISOString().slice(0, 10) : '');
+function switchedLater(s) { return !!(s && s.pq_since && s.first_at && dayOf(s.pq_since) > dayOf(s.first_at)); }
 
 function cell(st) {
   const detail = st.s ? [st.s.tls, st.s.grp, st.s.error].filter(Boolean).join(', ') : '';
-  const since = st.k === 'yes' && st.s.pq_since ? 'since ' + day(st.s.pq_since) : '';
+  const lines = [];
+  if (st.k === 'yes' && switchedLater(st.s)) lines.push('since ' + day(st.s.pq_since));
+  if (st.tag) lines.push(st.tag);
+  if (SMALL[st.k]) lines.push(SMALL[st.k]);
   return '<td class="c ' + st.k + '" title="' + esc(WORD[st.k] + (st.host ? ': ' + st.host : '') + (detail ? ' (' + detail + ')' : '')) + '">' +
     '<span class="m" aria-hidden="true">' + MARK[st.k] + '</span><span class="sr">' + WORD[st.k] + '</span>' +
-    (since ? '<small>' + esc(since) + '</small>' : '') + '</td>';
+    lines.map(l => '<small>' + esc(l) + '</small>').join('') + '</td>';
 }
 
 function row(v, scans) {
@@ -135,7 +142,7 @@ footer{margin-top:40px;color:var(--faint);font-size:12.5px}
 <p class="lede">Encrypted traffic recorded today can be decrypted later, once a large enough quantum computer exists. A post-quantum key exchange closes that door for the connection itself. This page checks, every week, whether the public login and API hosts of treasury and FP&amp;A vendors, and of the banks treasurers connect to, agree to one. Measured, not declared. Alphabetical, not ranked.</p>
 <p class="big">${esc(head)}</p>
 <p class="asof">${last ? 'Last check ' + esc(day(last)) + '.' : 'Not checked yet.'} Same method for every host.</p>
-<div class="legend"><span><span style="color:var(--yes)">●</span> Post-quantum key exchange</span><span><span style="color:var(--faint)">–</span> Classical only</span><span><span style="color:var(--down)">?</span> Could not be reached</span><span>Blank: no public host found</span></div>
+<div class="legend"><span><span style="color:var(--yes)">●</span> Post-quantum key exchange</span><span><span style="color:var(--faint)">–</span> Classical only</span><span><span style="color:var(--down)">?</span> Could not be reached</span><span>Not public: the vendor names no shared host</span></div>
 ${segs}
 ${self.length ? '<div class="self">' + table(self, 'The company that runs this site', scans) + '<p>K-φ runs this page, so it is shown apart. Its hosts are checked the same way, every week.</p></div>' : ''}
 <div class="box"><b>What this checks, and what it does not</b><ul>
