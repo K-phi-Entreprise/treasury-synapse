@@ -90,7 +90,7 @@ function pqPage(site, scans) {
 <title>Post-quantum check · Treasury &amp; FP&amp;A Synapses</title>
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${esc(url)}">
-<meta property="og:type" content="article"><meta property="og:title" content="Post-quantum check: treasury and FP&amp;A vendors, and their banks"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(site)}/og.png">
+<meta property="og:type" content="article"><meta property="og:title" content="Post-quantum check: TMS, FP&amp;A platforms and banks"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${esc(url)}"><meta property="og:image" content="${esc(site)}/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
