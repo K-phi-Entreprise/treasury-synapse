@@ -47,7 +47,7 @@ test('every listed host has a role, a bare hostname and the public page it came 
   const d = load();
   const seen = new Set();
   for (const v of d.vendors) {
-    assert.ok(['TMS', 'EPM', 'Both'].includes(v.segment), v.system);
+    assert.ok(['TMS', 'EPM', 'Bank', 'Both'].includes(v.segment), v.system);
     for (const h of v.hosts || []) {
       assert.ok(['login', 'api'].includes(h.role), v.system + ' ' + h.host);
       assert.match(h.host, /^[a-z0-9.-]+\.[a-z]{2,}$/, v.system + ' host must be a bare hostname');
@@ -90,4 +90,18 @@ test('the page says what it does not check, never claims more than key exchange,
   assert.ok(!/quantum[- ](resilient|safe|proof)/i.test(html), 'only "post-quantum key exchange", never a blanket claim');
   assert.ok(!/—/.test(html.replace(/<style[\s\S]*?<\/style>/, '')), 'no em dashes in copy');
   for (const v of load().vendors) assert.ok(html.includes('id="hosts-'), v.system);
+});
+
+test('banks get their own section and their own count, never mixed into the vendor headline', () => {
+  const list = load().vendors;
+  const bank = list.find(v => v.segment === 'Bank' && v.hosts.length);
+  const vendor = list.find(v => v.segment === 'TMS' && v.hosts.length);
+  const scans = {
+    [bank.hosts[0].host]: { pq: true, at: new Date(), pq_since: new Date() },
+    [vendor.hosts[0].host]: { pq: false, at: new Date() },
+  };
+  const html = pqPage('https://synapse.example', scans);
+  assert.ok(html.includes('0 of 1 vendor hosts agree to a post-quantum key exchange. Banks: 1 of 1.'));
+  assert.ok(html.includes('Corporate banking portals and bank APIs'));
+  assert.ok(html.indexOf('id="hosts-' ) > 0 && html.includes('id="hosts-' + require('../scripts/ai').slug(bank.system) + '"'));
 });

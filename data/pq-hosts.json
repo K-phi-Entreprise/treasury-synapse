@@ -314,6 +314,108 @@
    "hosts": []
   },
   {
+   "system": "Bank of America",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "online.cashpro.bankofamerica.com",
+     "src": "https://business.bofa.com/en-us/content/how-to-sign-in-to-cashpro.html",
+     "note": "CashPro"
+    }
+   ]
+  },
+  {
+   "system": "BNP Paribas",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "connexis.bnpparibas.com",
+     "src": "https://developers.cib.bnpparibas.com/node/202",
+     "note": "Connexis Cash"
+    },
+    {
+     "role": "api",
+     "host": "psd2.api.cib.bnpparibas.com",
+     "src": "https://developers.cib.bnpparibas.com/node/197",
+     "note": "PSD2 API, production"
+    }
+   ]
+  },
+  {
+   "system": "Citi",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "portal.citidirect.com",
+     "src": "https://www.citibank.com/tts/sa/client-knowledge-center/assets/docs/be-mobile-and-tablet/how-do-i-access-citidirect-be-through-my-phone.pdf",
+     "note": "CitiDirect BE"
+    }
+   ]
+  },
+  {
+   "system": "Deutsche Bank",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "autobahn.db.com",
+     "src": "https://corporates.db.com/files/documents/dbwelcome/P25DLS7053-AutoBahn-Guide.pdf",
+     "note": "Autobahn"
+    }
+   ]
+  },
+  {
+   "system": "HSBC",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "www.hsbcnet.com",
+     "src": "https://www.hsbcnet.com/client-transition/-/media/hsbcnet/support/qg/gl_662.pdf",
+     "note": "HSBCnet"
+    }
+   ]
+  },
+  {
+   "system": "J.P. Morgan",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "api",
+     "host": "apigateway.jpmorgan.com",
+     "src": "https://developer.payments.jpmorgan.com/api/treasury/global-payments/overview",
+     "note": "Global Payments API, production"
+    }
+   ]
+  },
+  {
+   "system": "NatWest",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "www.natwest.com",
+     "src": "https://www.natwest.com/business/ways-to-bank/bankline/bankline-security.html",
+     "note": "Bankline sign-in starts at natwest.com/bankline"
+    }
+   ]
+  },
+  {
+   "system": "Standard Chartered",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "login",
+     "host": "s2b.standardchartered.com",
+     "src": "https://www.sc.com/common/html/olt_index.html",
+     "note": "Straight2Bank"
+    }
+   ]
+  },
+  {
    "system": "K-φ",
    "segment": "Both",
    "self": true,

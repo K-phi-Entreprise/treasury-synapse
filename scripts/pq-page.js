@@ -68,12 +68,13 @@ function pqPage(site, scans) {
   const others = d.vendors.filter(v => !v.self);
   const self = d.vendors.filter(v => v.self);
   const by = seg => others.filter(v => v.segment === seg).sort((a, b) => a.system.localeCompare(b.system));
-  const t = tally(others, scans);
+  const t = tally(others.filter(v => v.segment !== 'Bank'), scans);
+  const tb = tally(others.filter(v => v.segment === 'Bank'), scans);
   const last = Object.values(scans).reduce((m, s) => (!m || s.at > m ? s.at : m), null);
-  const head = t.checked ? t.yes + ' of ' + t.checked + ' vendor hosts agree to a post-quantum key exchange.' : 'The first weekly check has not run yet.';
-  const desc = 'Which treasury and FP&A vendors\' public login and API hosts agree to a post-quantum key exchange. Measured, not declared. ' + head;
+  const head = t.checked ? t.yes + ' of ' + t.checked + ' vendor hosts agree to a post-quantum key exchange.' + (tb.checked ? ' Banks: ' + tb.yes + ' of ' + tb.checked + '.' : '') : 'The first weekly check has not run yet.';
+  const desc = 'Which treasury and FP&A vendors\' and banks\' public login and API hosts agree to a post-quantum key exchange. Measured, not declared. ' + head;
   const url = site + '/pq';
-  const segs = [['TMS', 'Treasury management', 'TMS and treasury platforms'], ['EPM', 'EPM and FP&A', 'EPM and planning platforms']]
+  const segs = [['TMS', 'Treasury management', 'TMS and treasury platforms'], ['EPM', 'EPM and FP&A', 'EPM and planning platforms'], ['Bank', 'Banks', 'Corporate banking portals and bank APIs']]
     .filter(([s]) => by(s).length)
     .map(([s, h, c]) => '<h2>' + esc(h) + '</h2>\n' + table(by(s), c, scans)).join('\n');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -131,7 +132,7 @@ footer{margin-top:40px;color:var(--faint);font-size:12.5px}
 </style></head><body><main>
 <a class="back" href="/">← Treasury &amp; FP&amp;A Synapses</a>
 <h1>Post-quantum check</h1>
-<p class="lede">Encrypted traffic recorded today can be decrypted later, once a large enough quantum computer exists. A post-quantum key exchange closes that door for the connection itself. This page checks, every week, whether the public login and API hosts of treasury and FP&amp;A vendors agree to one. Measured, not declared. Alphabetical, not ranked.</p>
+<p class="lede">Encrypted traffic recorded today can be decrypted later, once a large enough quantum computer exists. A post-quantum key exchange closes that door for the connection itself. This page checks, every week, whether the public login and API hosts of treasury and FP&amp;A vendors, and of the banks treasurers connect to, agree to one. Measured, not declared. Alphabetical, not ranked.</p>
 <p class="big">${esc(head)}</p>
 <p class="asof">${last ? 'Last check ' + esc(day(last)) + '.' : 'Not checked yet.'} Same method for every host.</p>
 <div class="legend"><span><span style="color:var(--yes)">●</span> Post-quantum key exchange</span><span><span style="color:var(--faint)">–</span> Classical only</span><span><span style="color:var(--down)">?</span> Could not be reached</span><span>Blank: no public host found</span></div>
@@ -145,7 +146,7 @@ ${self.length ? '<div class="self">' + table(self, 'The company that runs this s
 <li>The certificate column shows the key type of the host's certificate. Almost every certificate is still RSA or elliptic curve, because post-quantum certificates are not yet issued by public authorities. A classical certificate does not undo a post-quantum key exchange; it matters for impersonation once a quantum computer exists, not for recorded traffic.</li>
 </ul></div>
 <h2>Hosts checked</h2>
-${by('TMS').concat(by('EPM'), self).map(v => hostList(v, scans)).join('\n')}
+${by('TMS').concat(by('EPM'), by('Bank'), self).map(v => hostList(v, scans)).join('\n')}
 <footer>Part of <a href="/">Treasury &amp; FP&amp;A Synapses</a>. Public hosts only. See also <a href="/ai">AI on the public record</a>.</footer>
 </main></body></html>`;
 }
