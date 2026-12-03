@@ -18,7 +18,7 @@ function state(host, scans) {
   if (!s) return { k: 'wait', host: host.host, tag: host.tag };
   return { k: s.pq === true ? 'yes' : s.pq === false ? 'no' : 'down', host: host.host, tag: host.tag, s };
 }
-const MARK = { yes: '●', no: '–', down: '?', wait: '·', na: '' };
+const MARK = { yes: '●', no: '○', down: '?', wait: '·', na: '' };
 const WORD = { yes: 'Post-quantum key exchange', no: 'Classical key exchange only', down: 'Could not be reached', wait: 'Not checked yet', na: 'No public host found' };
 /* what the cell says under its mark: the dates only when a host switched after the first check, and plain words for the empty states */
 const SMALL = { down: 'no answer', wait: 'pending', na: 'not public' };
@@ -124,7 +124,7 @@ tbody th a{color:var(--fg);text-decoration:none}
 tbody th a:hover{text-decoration:underline}
 .c .m{font-size:16px;line-height:1}
 .c small{display:block;font:400 10.5px/1.3 var(--mono);color:var(--faint);margin-top:2px}
-.yes .m{color:var(--yes)}.no .m,.wait .m{color:var(--faint)}.down .m{color:var(--down)}
+.yes .m{color:var(--yes)}.no .m{color:var(--dim)}.wait .m{color:var(--faint)}.down .m{color:var(--down)}
 .cert{font-size:13px;color:var(--dim)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .self{margin-top:26px;border:1px dashed var(--line);border-radius:10px;padding:6px 10px 2px}
@@ -144,7 +144,7 @@ footer{margin-top:40px;color:var(--faint);font-size:12.5px}${theme.CSS}
 <p class="lede">Encrypted traffic recorded today can be decrypted later, once a large enough quantum computer exists. A post-quantum key exchange closes that door for the connection itself. This page checks, every week, whether the public login and API hosts of treasury and FP&amp;A vendors, and of the banks treasurers connect to, agree to one. Measured, not declared. Alphabetical, not ranked.</p>
 <p class="big">${esc(head)}</p>
 <p class="asof">${last ? 'Last check ' + esc(day(last)) + '.' : 'Not checked yet.'} Same method for every host.</p>
-<div class="legend"><span><span style="color:var(--yes)">●</span> Post-quantum key exchange</span><span><span style="color:var(--faint)">–</span> Classical only</span><span><span style="color:var(--down)">?</span> Could not be reached</span><span>Not public: the vendor names no shared host</span></div>
+<div class="legend"><span><span style="color:var(--yes)">●</span> Post-quantum key exchange</span><span><span style="color:var(--dim)">○</span> Classical only</span><span><span style="color:var(--down)">?</span> Could not be reached</span><span>Not public: the vendor names no shared host</span></div>
 ${segs}
 ${self.length ? '<div class="self">' + table(self, 'The company that runs this site', scans) + '<p>K-φ runs this page, so it is shown apart. Its hosts are checked the same way, every week.</p></div>' : ''}
 <div class="box"><b>What this checks, and what it does not</b><ul>
