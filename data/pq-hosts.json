@@ -399,6 +399,30 @@
    ]
   },
   {
+   "system": "Lloyds Bank",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "api",
+     "host": "secure-api.lloydsbank.com",
+     "src": "https://openbanking.atlassian.net/wiki/spaces/AD/pages/89850347/Implementation+Guide+LBG+Lloyds",
+     "note": "UK Open Banking API, production"
+    }
+   ]
+  },
+  {
+   "system": "Barclays",
+   "segment": "Bank",
+   "hosts": [
+    {
+     "role": "api",
+     "host": "carme.api.barclays",
+     "src": "https://openbanking.atlassian.net/wiki/spaces/AD/pages/110133829/Implementation+Guide+Barclays",
+     "note": "UK Open Banking API, production"
+    }
+   ]
+  },
+  {
    "system": "K-φ",
    "segment": "Both",
    "self": true,
@@ -417,5 +441,5 @@
   }
  ],
  "checked": "2026-12-03",
- "rule": "A host is listed only when the vendor's own public pages name it. Vendors that give each customer its own address (and publish no shared one) show blank: that is a fact about the vendor, not a gap in the check."
+ "rule": "A host is listed only when the vendor's or bank's own pages name it, or the bank's own entry in an official directory (UK Open Banking implementation guides). Vendors that give each customer its own address (and publish no shared one) show blank: that is a fact about the vendor, not a gap in the check."
 }
