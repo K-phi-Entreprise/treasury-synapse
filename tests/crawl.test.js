@@ -34,7 +34,7 @@ test.before(async () => {
 });
 test.after(async () => { mock.close(); await pool.end(); });
 
-const cfg = extra => Object.assign(config({ ANTHROPIC_API_KEY: 'test-key', ANTHROPIC_BASE_URL: 'http://127.0.0.1:' + mock.address().port, CRAWL_TARGETS: '1', CRAWL_MARKET_PAGES: '0', CRAWL_FILINGS: '0', CRAWL_REGISTRY: '0', CRAWL_UNIVERSE_PAGES: '0', CRAWL_UNIVERSE_US: '0' }), extra || {});
+const cfg = extra => Object.assign(config({ CRAWL_PAUSED: '0', ANTHROPIC_API_KEY: 'test-key', ANTHROPIC_BASE_URL: 'http://127.0.0.1:' + mock.address().port, CRAWL_TARGETS: '1', CRAWL_MARKET_PAGES: '0', CRAWL_FILINGS: '0', CRAWL_REGISTRY: '0', CRAWL_UNIVERSE_PAGES: '0', CRAWL_UNIVERSE_US: '0' }), extra || {});
 async function only(id) {
   await pool.query("update people set deepened_at = now(), parked = false, empty_runs = 0; update leads set status = 'pending' where status = 'queued'; delete from runs where data->>'mode' = 'render'");
   await pool.query('update people set deepened_at = null where id = $1', [id]);
@@ -139,6 +139,18 @@ test('an approved link is read first and closed; a card that gives nothing twice
   p = (await pool.query("select parked, parked_reason from people where id = 'craig-jeffery'")).rows[0];
   assert.equal(p.parked, true);
   assert.match(p.parked_reason, /two deepen runs/);
+});
+
+test('paused by default: a run makes no API call, records itself and says so; CRAWL_PAUSED=0 resumes', async () => {
+  assert.equal(config({}).paused, true);
+  assert.equal(config({ CRAWL_PAUSED: '0' }).paused, false);
+  await only('adam-larson');
+  calls = [];
+  const r = await crawl(pool, cfg({ paused: true, marketPages: 2, filingsPerRun: 3 }));
+  assert.equal(calls.length, 0);
+  assert.equal(r.costUsd, 0);
+  assert.match(r.notes, /Paused/);
+  assert.ok((await pool.query('select 1 from runs where id = $1', [r.id])).rows.length);
 });
 
 test('the daily spend cap stops the crawler before any call, and the run says so', async () => {
