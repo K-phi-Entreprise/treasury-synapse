@@ -9,6 +9,7 @@
  *   - new people are capped per run and in total; the owner's card and fields fixed by an approved correction are never overwritten
  *   - pages that could not be fetched become leads for the review page; queued leads (approved links) are read first
  *   - a card that gives nothing twice in a row is parked
+ *   - PAUSED (or CRAWL_PAUSED on Render: 1 pauses, 0 resumes) stops every model call; the free registry lookups go on
  *   - a daily spend cap; every run is recorded in the runs table
  * Usage: node scripts/crawl.js            (Render cron)
  *        node scripts/crawl.js --dry-run  (pick the targets and print them, no API calls) */
@@ -32,9 +33,13 @@ const FIELDS = { headline: 'headline', org: 'org', city: 'city', region: 'region
 const BLOCKED = ['linkedin.com', 'lnkd.in', 'zoominfo.com', 'rocketreach.co', 'apollo.io', 'lusha.com', 'signalhire.com', 'contactout.com',
   'seamless.ai', 'leadiq.com', 'kaspr.io', 'salesql.com', 'adapt.io', 'uplead.com', 'datanyze.com', 'peopledatalabs.com', 'clearbit.com'];
 
+/* Paused on 15 Dec 2026 to stop the API spend. To resume: set this to false, or CRAWL_PAUSED=0 on the Render service. */
+const PAUSED = true;
+
 function config(env = process.env) {
   const n = (k, d) => (env[k] != null && env[k] !== '' && !isNaN(Number(env[k])) ? Number(env[k]) : d);
   return {
+    paused: n('CRAWL_PAUSED', PAUSED ? 1 : 0) !== 0,
     apiKey: env.ANTHROPIC_API_KEY || '',
     baseUrl: (env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com').replace(/\/$/, ''),
     model: env.CRAWL_MODEL || 'claude-sonnet-5-5',
@@ -470,7 +475,8 @@ async function crawl(pool, cfg = config(), opts = {}) {
   if (process.env.AUTOBOUND_API_KEY && !opts.dryRun) {
     try { await require('./signaltest').run(pool); } catch (e) { stats.errors.push('signal test: ' + str(e.message, 300)); }
   }
-  if (!cfg.apiKey) stats.notes = 'ANTHROPIC_API_KEY is not set; nothing done.';
+  if (cfg.paused) stats.notes = 'Paused: no model calls.';
+  else if (!cfg.apiKey) stats.notes = 'ANTHROPIC_API_KEY is not set; nothing done.';
   else if (spent >= cfg.dailyUsd) stats.notes = 'Daily spend cap reached (' + spent.toFixed(2) + ' of ' + cfg.dailyUsd + ' USD); nothing done.';
   else {
     /* the Market view first (the primary angle): company-system sources, inside the same daily cap */
